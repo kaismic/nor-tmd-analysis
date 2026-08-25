@@ -1,0 +1,12 @@
+services:
+  analyze:
+    build: .
+    command:
+      - analyze
+      - --input
+      - /data/nor-tmd-data/nor_tmd.csv
+      - --output
+      - /data/nor-tmd-analysis
+    volumes:
+      - ${NOR_TMD_DATA_DIR:?Set NOR_TMD_DATA_DIR in .env}:/data
+
